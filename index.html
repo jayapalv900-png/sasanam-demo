@@ -226,6 +226,7 @@ body.home .st{font-size:10px!important;padding:3px 6px!important;flex:none;max-w
 #qz .st{font-size:12px;color:#b9a6ff;letter-spacing:1px;text-transform:uppercase}
 #qz .x{float:right;background:rgba(255,255,255,.1);border:0;color:#f1f0ff;width:34px;height:34px;border-radius:50%;font-size:18px}
 #qz .n{font-size:12px;color:#9a98c0;margin-top:14px}
+.hero{padding:40px 16px 44px!important}.herob{margin-top:26px!important}.herob .btn{min-width:140px}
 </style></head><body><main id="app"></main>
 <script>
 const D={ // shared document phrases
@@ -391,7 +392,7 @@ function render(){
  document.body.className=view===null?"home":"inner";
  const a=document.getElementById("app"),l=li(lang);let h=topbar();
  if(view===null){
-  h+=`<section class="hero">${EMB}<div><span class="lab">${L("Certificates, scholarships, exams","சான்றிதழ்கள், உதவித்தொகை, தேர்வுகள்")}</span></div><h1>${lang=="ta"?"<span>சாசனம்</span>":"<span>Sasanam</span>"}</h1><p>${L("Tamil Nadu government paperwork helper","தமிழ்நாடு அரசு ஆவண வழிகாட்டி")}<br>${L("See the documents and steps, one tick at a time.","ஆவணங்களும் படிகளும், ஒவ்வொன்றாக.")}</p><div class="herob"><button class="btn" onclick="document.getElementById('goals').scrollIntoView()">${L("Get started","தொடங்குங்கள்")}</button><button class="btn glass" onclick="openQuiz()">${L("Help me choose","தேர்ந்தெடுக்க உதவு")}</button></div><div class="mock"><div class="mt"><span>${L("Income Certificate","வருமானச் சான்றிதழ்")}</span><span>2/4</span></div><div class="mi on"><i></i>${L("Passport photo","புகைப்படம்")}</div><div class="mi on"><i></i>${L("Address proof","முகவரி சான்று")}</div><div class="mi"><i></i>${L("Family card","குடும்ப அட்டை")}</div><div class="bar"><b></b></div></div></section>
+  h+=`<section class="hero">${EMB}<div><span class="lab">${L("Certificates, scholarships, exams","சான்றிதழ்கள், உதவித்தொகை, தேர்வுகள்")}</span></div><h1>${lang=="ta"?"<span>சாசனம்</span>":"<span>Sasanam</span>"}</h1><p>${L("Tamil Nadu government paperwork helper","தமிழ்நாடு அரசு ஆவண வழிகாட்டி")}<br>${L("See the documents and steps, one tick at a time.","ஆவணங்களும் படிகளும், ஒவ்வொன்றாக.")}</p><div class="herob"><button class="btn" onclick="document.getElementById('goals').scrollIntoView()">${L("Get started","தொடங்குங்கள்")}</button><button class="btn glass" onclick="openQuiz()">${L("Help me choose","தேர்ந்தெடுக்க உதவு")}</button></div></section>
   <div class="wrap" id="goals"><div class="tabs">${TABS.map(t=>`<button class="${tab==t.k?"on":""}" onclick="setTab('${t.k}')">${t[lang]}</button>`).join("")}</div>
   <div class="tags">${["",...TAGS].map(x=>`<button class="tg ${tag==x?"on":""}" onclick="setTag('${x}')">${x?TAGTA_(x):L("All","அனைத்தும்")}</button>`).join("")}</div>
   <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9a98c0" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" placeholder="${L("Search (e.g. income, TNPSC)","தேடுங்கள் (எ.கா. வருமானம், TNPSC)")}" value="${esc(q)}" oninput="q=this.value;list()"></div><div id="tiles"></div><div id="list"></div>
