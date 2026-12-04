@@ -228,6 +228,24 @@ body.home .st{font-size:10px!important;padding:3px 6px!important;flex:none;max-w
 #qz .x{float:right;background:rgba(255,255,255,.1);border:0;color:#f1f0ff;width:34px;height:34px;border-radius:50%;font-size:18px}
 #qz .n{font-size:12px;color:#9a98c0;margin-top:14px}
 .hero{padding:40px 16px 44px!important}.herob{margin-top:26px!important}.herob .btn{min-width:0}
+
+.topr{display:flex;gap:8px;align-items:center}
+.acct{position:relative;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--mut);display:grid;place-items:center;font:inherit;cursor:pointer;flex:none}
+.acct.on{color:var(--g)}
+.acct .dot{position:absolute;right:0;top:0;width:10px;height:10px;border-radius:50%;background:#3ecf8e;border:2px solid var(--bg)}
+#az{position:fixed;inset:0;z-index:50;background:rgba(3,3,16,.7);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center}
+#az .sh{width:100%;max-width:520px;background:linear-gradient(160deg,#1a1450,#0b0a2a);border:1px solid rgba(255,255,255,.14);border-radius:28px 28px 0 0;padding:20px 18px 26px;color:#f1f0ff;box-shadow:0 -20px 60px rgba(60,30,160,.5);max-height:85vh;overflow:auto}
+#az h3{font-size:20px;margin:6px 0 4px}#az p{color:#9a98c0;font-size:13.5px;margin:0 0 14px}
+#az .st{font-size:12px;color:#b9a6ff;letter-spacing:1px;text-transform:uppercase}
+#az .x{float:right;background:rgba(255,255,255,.1);border:0;color:#f1f0ff;width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer}
+#az input[type=email]{width:100%;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#f1f0ff;font:inherit;font-size:16px;margin:4px 0 12px}
+#az input[type=email]:focus{outline:none;border-color:#7c5cff;box-shadow:0 0 0 3px rgba(124,92,255,.25)}
+#az .btn{margin:0;max-width:none}
+#az .err{background:rgba(255,120,120,.12);border:1px solid rgba(255,120,120,.35);color:#ffb4b4;border-radius:14px;padding:10px 14px;font-size:13.5px;margin:0 0 12px}
+#az .okm{background:rgba(62,207,142,.12);border:1px solid rgba(62,207,142,.35);color:#9fe8c6;border-radius:14px;padding:10px 14px;font-size:13.5px;margin:0 0 12px}
+#az .n{font-size:12px;color:#9a98c0;margin-top:14px}
+#az .acct2{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:12px 14px;margin-bottom:14px;word-break:break-all}
+#az .btn.glass{background:rgba(255,255,255,.07);color:#e7e3ff;box-shadow:none;border:1px solid rgba(255,255,255,.14);margin-top:10px}
 </style></head><body><main id="app"></main>
 <script>
 const D={ // shared document phrases
@@ -397,7 +415,8 @@ pension:'<circle cx="12" cy="12" r="9"/><path d="M9 8h6M9 12h6M10 8c3 0 4 2 0 4l
 edu:'<path d="M2 9l10-5 10 5-10 5z M6 11v5c3 2 9 2 12 0v-5"/>',
 exam:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
 gov:'<path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/>',
-police:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/>'};
+police:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.2 3.6-6.5 8-6.5s8 2.3 8 6.5"/>'};
 const svg=(k,c,sz)=>`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="${c}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
 const badge=(k,c,sz)=>`<span class="ci" style="background:${c}1f;width:${sz}px;height:${sz}px;border-radius:${sz/3}px">${svg(k,c,sz*.55)}</span>`;
 const EMB=`<svg class="emb" viewBox="0 0 120 120"><defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c3a8ff"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs><circle cx="60" cy="60" r="56" fill="#120d3d" stroke="url(#a)" stroke-width="3"/><g fill="none" stroke="url(#a)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M30 92h60M36 92V76h48v16M42 76V60h36v16M50 60V46h20v14M56 46V34h8v12M60 34v-8"/><path d="M48 84l8 6 16-14" stroke="#fff"/></g></svg>`;
@@ -414,7 +433,7 @@ const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
 const nm=r=>r[lang], sub=r=>lang=="ta"?r.en:r.ta;
 const dd=s=>new Date(s+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
 const TAGTA_=x=>lang=="ta"?TAGTA[x]:x;
-function topbar(){return `<div class="top"><div class="brand">${EMB.replace('class="emb"','width="28" height="28"')}<span><b>${lang=="ta"?"சாசனம்":"Sasanam"}</b></span></div><div class="tog"><button class="${lang=="ta"?"on":""}" onclick="setL('ta')">தமிழ்</button><button class="${lang=="en"?"on":""}" onclick="setL('en')">EN</button></div></div>`}
+function topbar(){return `<div class="top"><div class="brand">${EMB.replace('class="emb"','width="28" height="28"')}<span><b>${lang=="ta"?"சாசனம்":"Sasanam"}</b></span></div><div class="topr">${authOn()?`<button class="acct${sess?" on":""}" onclick="openAuth()" aria-label="${L("Account","கணக்கு")}">${svg("user","currentColor",19)}${sess?'<span class="dot"></span>':""}</button>`:""}<div class="tog"><button class="${lang=="ta"?"on":""}" onclick="setL('ta')">தமிழ்</button><button class="${lang=="en"?"on":""}" onclick="setL('en')">EN</button></div></div></div>`}
 function render(){
  document.body.className=view===null?"home":"inner";
  const a=document.getElementById("app"),l=li(lang);let h=topbar();
@@ -486,11 +505,36 @@ addEventListener("popstate",e=>{view=(e.state&&e.state.v!=null)?e.state.v:null;r
 function setL(x){lang=x;localStorage.lang=x;const y=scrollY;render();scrollTo(0,y)}
 function setTab(t){tab=t;const y=scrollY;render();scrollTo(0,y)}
 function setTag(x){tag=x;const y=scrollY;render();scrollTo(0,y)}
-function tick(id,k){const p=prog[id]||[],i=p.indexOf(k);i<0?p.push(k):p.splice(i,1);prog[id]=p;save();const y=scrollY;render();scrollTo(0,y)}
-function reset(id){delete prog[id];save();render()}
+function tick(id,k){const p=prog[id]||[],i=p.indexOf(k);i<0?p.push(k):p.splice(i,1);prog[id]=p;save();pushProg();const y=scrollY;render();scrollTo(0,y)}
+function reset(id){delete prog[id];save();pushProg();render()}
+// --- Email login (Supabase) + checklist sync ---
+// Login is OFF until the two values below are filled in.
+// Setup steps: see SETUP-LOGIN.md and supabase-setup.sql.
+const SUPABASE_URL="https://mpkwzqpkcowjhtlnubbp.supabase.co", SUPABASE_ANON_KEY="sb_publishable_wq4-A9NIykYIepSYsKJ6Aw_Tdh2gGiL";
+const authOn=()=>SUPABASE_URL.length>10&&SUPABASE_ANON_KEY.length>10;
+let sb=null, sess=null, sbP=null, aEmail="", aErr="", aSent=false, aBusy=false;
+function loadSb(){if(sbP)return sbP;sbP=new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";s.onload=res;s.onerror=rej;document.head.appendChild(s)});return sbP}
+async function initAuth(){if(!authOn())return;try{await loadSb();sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);const r=await sb.auth.getSession();sess=r&&r.data&&r.data.session||null;sb.auth.onAuthStateChange(async(e,s)=>{const had=sess;sess=s||null;if(sess&&(!had||had.user.id!==sess.user.id))await pullProg();render()});if(sess)pullProg()}catch(e){}}
+async function pullProg(){if(!sb||!sess)return;try{const r=await sb.from("progress").select("prog").eq("user_id",sess.user.id).maybeSingle();if(r.error)throw r.error;const c=r.data&&r.data.prog;if(c&&typeof c=="object"){let ch=false;for(const id in c){if(!Array.isArray(c[id]))continue;const a=[...new Set((prog[id]||[]).concat(c[id]))];if(a.length!==(prog[id]||[]).length){prog[id]=a;ch=true}}if(ch)save()}pushProg()}catch(e){}}
+async function pushProg(){if(!sb||!sess)return;try{await sb.from("progress").upsert({user_id:sess.user.id,prog:prog,updated_at:new Date().toISOString()})}catch(e){}}
+function openAuth(){let d=document.getElementById("az");if(!d){d=document.createElement("div");d.id="az";document.body.appendChild(d)}drawA()}
+function closeA(){const d=document.getElementById("az");if(d)d.remove()}
+function drawA(){const d=document.getElementById("az");if(!d)return;let h=`<div class="sh"><button class="x" onclick="closeA()" aria-label="Close">×</button>`;
+ if(sess){h+=`<div class="st">${L("Signed in","உள்நுழைந்துள்ளீர்கள்")}</div><h3>${L("Your account","உங்கள் கணக்கு")}</h3><div class="acct2">${svg("user","#b9a6ff",22)}<span>${esc(sess.user.email||"")}</span></div><p>${L("Your checklist ticks are saved to your account, so you can continue on any phone.","உங்கள் டிக் அடையாளங்கள் கணக்கில் சேமிக்கப்படும்; எந்தத் தொலைபேசியிலும் தொடரலாம்.")}</p><button class="btn glass" onclick="signOut()">${L("Sign out","வெளியேறு")}</button>`}
+ else{h+=`<div class="st">${L("New - being tested","புதியது - சோதனையில்")}</div><h3>${L("Sign in with email","மின்னஞ்சலால் உள்நுழைக")}</h3><p>${L("No password. We email you a secure link. Opening the link confirms your email and signs you in.","கடவுச்சொல் தேவையில்லை. உங்கள் மின்னஞ்சலுக்கு ஒரு பாதுகாப்பு இணைப்பை அனுப்புவோம். அதைத் திறந்தால் மின்னஞ்சல் உறுதியாகி உள்நுழைவீர்கள்.")}</p>`;
+  if(aSent){h+=`<div class="okm">${L("Link sent. Check your email and open the link on this phone.","இணைப்பு அனுப்பப்பட்டது. மின்னஞ்சலைப் பார்த்து இந்தத் தொலைபேசியில் இணைப்பைத் திறக்கவும்.")}</div>`}
+  else{h+=`${aErr?`<div class="err">${esc(aErr)}</div>`:""}<input type="email" id="aem" placeholder="${L("Your email","உங்கள் மின்னஞ்சல்")}" autocomplete="email" inputmode="email" value="${esc(aEmail)}"><button class="btn" ${aBusy?"disabled":""} onclick="sendLink()">${aBusy?L("Sending...","அனுப்புகிறது..."):L("Email me a sign-in link","உள்நுழைவு இணைப்பை அனுப்பு")}</button>`}
+  h+=`<div class="n">${L("Until you sign in, your checklist ticks stay on this phone only. Login is new and being tested.","நீங்கள் உள்நுழையும் வரை உங்கள் டிக் அடையாளங்கள் இந்தத் தொலைபேசியில் மட்டும் இருக்கும். உள்நுழைவு புதியது, சோதனையில் உள்ளது.")}</div>`}
+ h+=`</div>`;d.innerHTML=h}
+async function sendLink(){const el=document.getElementById("aem");aEmail=(el&&el.value||"").trim();aErr="";if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(aEmail)){aErr=L("Enter a valid email address.","சரியான மின்னஞ்சலை உள்ளிடவும்.");drawA();return}
+ if(!sb){aErr=L("Login is not connected yet. Please try again later.","உள்நுழைவு இன்னும் இணைக்கப்படவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயலவும்.");drawA();return}
+ aBusy=true;drawA();try{const r=await sb.auth.signInWithOtp({email:aEmail,options:{emailRedirectTo:location.origin+location.pathname}});if(r.error)throw r.error;aSent=true}catch(e){aErr=L("Could not send the link. Check the email and try again.","இணைப்பை அனுப்ப முடியவில்லை. மின்னஞ்சலைச் சரிபார்த்து மீண்டும் முயலவும்.")}aBusy=false;drawA()}
+async function signOut(){if(sb)try{await sb.auth.signOut()}catch(e){}sess=null;aSent=false;closeA();render()}
+
 const m=location.hash.match(/r=(\w+)/);if(m)view=m[1];
 const mt=location.hash.match(/tab=(\w+)/);if(mt)tab=mt[1];
 const mg=location.hash.match(/tag=(\w+)/);if(mg)tag=mg[1];
 render();
+initAuth();
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>document.documentElement.dataset.sw="ready").catch(()=>document.documentElement.dataset.sw="fail");
 </script></body></html>
