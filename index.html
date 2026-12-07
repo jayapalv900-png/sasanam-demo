@@ -384,6 +384,20 @@ E1("e12","NEET UG","NEET UG","entrance",["student","SC","ST","BC"],{elig:["MBBS:
 E1("e13","JEE Main 2027","JEE Main 2027","entrance",["student"],{elig:["Paper 1 for BE / BTech (also the route to JEE Advanced); Paper 2 for architecture / planning"],facts:[["Notice","NTA public notice dated 24-10-2026, Session 1"]],apply:"https://jeemain.nta.nic.in/",src:"http://www.nta.ac.in/Download/Notice/Notice_20261024220013.pdf",nv:["dates","fee"],notes:["Information Bulletin and Syllabus 2027 are at jeemain.nta.nic.in/documents. Dates and fee were not read."]});
 const ALL=[].concat(CERT,SCH,EXM);
 ALL.forEach(r=>r.last="2026-11-30");
+// 2026-12-07: every scheme re-checked on its official source; benefits added where the source states them
+const D71="2026-12-07",V71=(id,o)=>Object.assign(ALL.find(x=>x.id===id),o,{last:D71});
+V71("s1",{});
+V71("s2",{amount:"Rs 1,000 per month till the first UG degree / diploma / ITI is completed"});
+V71("s3",{amount:"School: fees waived and exam fee covered; hostel Rs 4,000 a year. Central institutes (IIT, IIM, IIIT, NIT, Central University): tuition, special and exam fees up to Rs 2 lakh a year"});
+V71("s4",{});
+V71("s5",{amount:"Same benefits as the Union Post-Matric Scholarship (educational fees + academic allowance), paid by the State government"});
+V71("s6",{});
+V71("s7",{amount:"Depends on the scheme; this entry is only the central list. Open NSP and read each scheme's page for its amount"});
+V71("s8",{amount:"Academic allowance a year (from 2022-23): Rs 3,500 day scholar; Rs 7,000 hosteller (Component 1); Rs 8,000 hosteller (Component 2)"});
+V71("s9",{amount:"A year, by course group (academic allowance + tuition fee): Group 1 degree / PG professional Rs 20,000; Group 2 other professional Rs 13,000; Group 3 other UG / PG Rs 8,000; Group 4 non-degree Rs 5,000"});
+V71("s10",{nv:[],status:"verified",elig:["Disability of at least 40% with certificate (UDID)","Family income up to Rs 2.5 lakh a year (pre-matric and post-matric)","Give consent on the UDID portal first, then apply on NSP"],amount:"Pre-matric: Rs 800 (hosteller) / Rs 500 (day scholar) a month + book grant Rs 1,000 a year. Post-matric: maintenance Rs 1,200 / Rs 650 a month, tuition and admission up to Rs 1.4 lakh, other fees up to Rs 10,000, book Rs 1,500 a year. Both: disability allowance Rs 2,000 to 4,000 a year",notes:["Rates read on the Department of Empowerment of Persons with Disabilities site, 07-12-2026."]});
+V71("s11",{nv:["eligibility"],status:"unverified",amount:"SC Top Class: full tuition fee (ceiling Rs 2 lakh a year for private institutions) + academic allowance Rs 86,000 in the first year and Rs 41,000 each later year (living, books, computer). ST Top Class benefits not re-read today",notes:["SC Top Class verified from the Ministry of Social Justice guidelines PDF, 07-12-2026. ST Top Class income limit and institute count were not re-read today (tribal ministry page did not load)."]});
+V71("s12",{nv:["status","amount"]});
 const byId=id=>ALL.find(r=>String(r.id)===String(id));
 
 const TABS=[{k:"cert",en:"Certificates",ta:"சான்றிதழ்கள்"},{k:"sch",en:"Scholarships",ta:"உதவித்தொகை"},{k:"exam",en:"Exams",ta:"தேர்வுகள்"}];
@@ -428,7 +442,7 @@ const save=()=>localStorage.prog=JSON.stringify(prog);
 const steps=g=>g.steps?g.steps.map(s=>s[li(lang)]):S[lang].map((s,i)=>i==4?L("Pay Rs "+g.fee,"ரூ "+g.fee+" செலுத்தவும்"):s);
 const total=g=>g.type=="cert"?g.docs.length+(g.steps?g.steps.length:S.en.length):g.type=="sch"?g.docs.length:0;
 const done=g=>(prog[g.id]||[]).length;
-const nvLabel={docs:["Documents","ஆவணங்கள்"],docs_partial:["Document list may be incomplete","ஆவணப் பட்டியல் முழுமையற்றது"],time:["Time","நேரம்"],portal:["Portal link","தள இணைப்பு"],eligibility:["Eligibility rules","தகுதி விதிகள்"],steps:["Portal steps","தளப் படிகள்"],dates:["Last date and exam date","கடைசி தேதி, தேர்வு தேதி"],age:["Age limit table","வயது வரம்பு"],stages:["Exam stages","தேர்வு நிலைகள்"],attempts:["Number of attempts","முயற்சிகள்"],fee:["Fee","கட்டணம்"],state_dates:["Tamil Nadu windows","தமிழ்நாடு கால அவகாசம்"],old_faq:["Old FAQ (2022)","பழைய FAQ (2022)"],status:["Current status","தற்போதைய நிலை"]};
+const nvLabel={docs:["Documents","ஆவணங்கள்"],docs_partial:["Document list may be incomplete","ஆவணப் பட்டியல் முழுமையற்றது"],time:["Time","நேரம்"],portal:["Portal link","தள இணைப்பு"],eligibility:["Eligibility rules","தகுதி விதிகள்"],steps:["Portal steps","தளப் படிகள்"],dates:["Last date and exam date","கடைசி தேதி, தேர்வு தேதி"],age:["Age limit table","வயது வரம்பு"],stages:["Exam stages","தேர்வு நிலைகள்"],attempts:["Number of attempts","முயற்சிகள்"],fee:["Fee","கட்டணம்"],state_dates:["Tamil Nadu windows","தமிழ்நாடு கால அவகாசம்"],old_faq:["Old FAQ (2022)","பழைய FAQ (2022)"],status:["Current status","தற்போதைய நிலை"],amount:["Benefit amount","பயன் தொகை"]};
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
 const nm=r=>r[lang], sub=r=>lang=="ta"?r.en:r.ta;
 const dd=s=>new Date(s+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
