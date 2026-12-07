@@ -564,6 +564,7 @@ async function signOut(){if(sb)try{await sb.auth.signOut()}catch(e){}sess=null;a
 const m=location.hash.match(/r=(\w+)/);if(m)view=m[1];
 const mt=location.hash.match(/tab=(\w+)/);if(mt)tab=mt[1];
 const mg=location.hash.match(/tag=(\w+)/);if(mg)tag=mg[1];
+if(location.hash.indexOf("login")>=0||location.search.indexOf("login")>=0)openAuth();
 render();
 initAuth();
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>document.documentElement.dataset.sw="ready").catch(()=>document.documentElement.dataset.sw="fail");
